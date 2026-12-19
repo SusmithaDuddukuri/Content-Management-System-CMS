@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Upload Media')}"></head>
+<body>
+<div class="app-layout">
+    <aside th:replace="~{fragments/layout :: sidebar}"></aside>
+    <main class="main">
+        <div class="topbar">
+            <h1>Upload Media</h1>
+            <a th:href="@{/media}" class="btn btn-outline btn-sm">← Back</a>
+        </div>
+        <div class="card">
+            <div class="card-body">
+                <form th:action="@{/media/upload}" method="post" enctype="multipart/form-data">
+                    <div class="form-group">
+                        <label>Select File (Images, PDF, Video — max 10MB)</label>
+                        <input type="file" name="file" class="form-control" required
+                               accept="image/*,application/pdf,video/mp4"/>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Upload</button>
+                </form>
+            </div>
+        </div>
+    </main>
+</div>
+</body>
+</html>

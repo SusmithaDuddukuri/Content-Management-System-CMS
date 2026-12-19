@@ -1,0 +1,1 @@
+/* Summernote is loaded via CDN on create/edit pages. */

@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Media Library')}"></head>
+<body>
+<div class="app-layout">
+    <aside th:replace="~{fragments/layout :: sidebar}"></aside>
+    <main class="main">
+        <div class="topbar">
+            <h1>Media Library</h1>
+            <a th:href="@{/media/upload}" class="btn btn-primary">+ Upload</a>
+        </div>
+        <div th:if="${success}" class="alert alert-success" th:text="${success}"></div>
+        <div th:if="${error}" class="alert alert-error" th:text="${error}"></div>
+
+        <div class="media-grid">
+            <div class="media-item" th:each="m : ${mediaPage.content}">
+                <div class="preview">
+                    <span th:if="${m.fileType == 'image'}">🖼️</span>
+                    <span th:if="${m.fileType == 'video'}">🎬</span>
+                    <span th:if="${m.fileType == 'pdf'}">📄</span>
+                    <span th:if="${m.fileType == 'other'}">📎</span>
+                </div>
+                <div class="info">
+                    <div class="name" th:text="${m.fileName}">file.jpg</div>
+                    <div class="text-muted" th:text="${m.fileType} + ' · ' + (${m.fileSize != null ? #numbers.formatInteger(m.fileSize / 1024, 1) + ' KB' : ''})"></div>
+                    <form th:action="@{/media/{id}/delete(id=${m.id})}" method="post" class="mt-2"
+                          onsubmit="return confirm('Delete this media?');">
+                        <button type="submit" class="btn btn-danger btn-sm">Delete</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+        <p th:if="${mediaPage.totalElements == 0}" class="text-muted" style="text-align:center;padding:2rem;">
+            No media uploaded yet. <a th:href="@{/media/upload}">Upload your first file</a>
+        </p>
+    </main>
+</div>
+</body>
+</html>
