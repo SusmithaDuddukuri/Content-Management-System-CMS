@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Content Detail')}"></head>
+<body>
+<div class="app-layout">
+    <aside th:replace="~{fragments/layout :: sidebar}"></aside>
+    <main class="main">
+        <div class="topbar">
+            <h1 th:text="${content.title}">Title</h1>
+            <div class="flex gap-2">
+                <a th:href="@{/contents/{id}/edit(id=${content.id})}" class="btn btn-outline btn-sm">Edit</a>
+                <a th:href="@{/contents/{id}/workflow(id=${content.id})}" class="btn btn-primary btn-sm">Workflow</a>
+            </div>
+        </div>
+
+        <div th:if="${success}" class="alert alert-success" th:text="${success}"></div>
+        <div th:if="${error}" class="alert alert-error" th:text="${error}"></div>
+
+        <div class="card">
+            <div class="card-body">
+                <div class="flex gap-2 items-center mb-2">
+                    <span class="badge" th:classappend="'badge-' + ${#strings.toLowerCase(content.status.name())}"
+                          th:text="${content.status}">STATUS</span>
+                    <span class="text-sm text-muted" th:text="'by ' + ${content.author.name}"></span>
+                    <span class="text-sm text-muted" th:if="${content.category != null}" th:text="'· ' + ${content.category.name}"></span>
+                </div>
+                <p class="text-muted mb-2" th:if="${content.excerpt}" th:text="${content.excerpt}"></p>
+                <div th:utext="${content.content}"></div>
+
+                <div class="mt-3 flex gap-2" style="flex-wrap:wrap;">
+                    <span th:each="tag : ${content.tags}" class="badge badge-draft" th:text="${tag.name}"></span>
+                </div>
+            </div>
+        </div>
+
+        <div class="card" th:if="${versions != null and !versions.isEmpty()}">
+            <div class="card-header">Version History</div>
+            <div class="card-body" style="padding:0;">
+                <table>
+                    <thead><tr><th>Version</th><th>Title</th><th>By</th><th>Date</th></tr></thead>
+                    <tbody>
+                    <tr th:each="v : ${versions}">
+                        <td th:text="'v' + ${v.version}"></td>
+                        <td th:text="${v.title}"></td>
+                        <td th:text="${v.createdBy != null ? v.createdBy.name : '—'}"></td>
+                        <td class="text-sm" th:text="${#temporals.format(v.createdAt, 'MMM dd, yyyy HH:mm')}"></td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header">Add Comment</div>
+            <div class="card-body">
+                <form th:action="@{/comments/add}" method="post">
+                    <input type="hidden" name="contentId" th:value="${content.id}"/>
+                    <div class="form-group">
+                        <textarea name="comment" class="form-control" rows="3" required placeholder="Write a comment..."></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-sm">Submit Comment</button>
+                </form>
+            </div>
+        </div>
+    </main>
+</div>
+</body>
+</html>

@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Content')}"></head>
+<body>
+<div class="app-layout">
+    <aside th:replace="~{fragments/layout :: sidebar}"></aside>
+    <main class="main">
+        <div class="topbar">
+            <h1>Content</h1>
+            <a th:href="@{/contents/create}" class="btn btn-primary">+ New Content</a>
+        </div>
+
+        <div th:if="${success}" class="alert alert-success" th:text="${success}"></div>
+        <div th:if="${error}" class="alert alert-error" th:text="${error}"></div>
+
+        <div class="card">
+            <div class="card-header">
+                <form method="get" class="flex gap-2 items-center" style="flex:1;">
+                    <input type="text" name="q" class="form-control" placeholder="Search content..." th:value="${query}" style="max-width:240px;"/>
+                    <select name="status" class="form-control" style="max-width:160px;" onchange="this.form.submit()">
+                        <option value="">All Status</option>
+                        <option th:each="s : ${statuses}" th:value="${s}" th:text="${s}" th:selected="${s.name() == currentStatus}"></option>
+                    </select>
+                    <button type="submit" class="btn btn-outline btn-sm">Filter</button>
+                </form>
+            </div>
+            <div class="card-body" style="padding:0;">
+                <table>
+                    <thead>
+                    <tr>
+                        <th>Title</th>
+                        <th>Author</th>
+                        <th>Category</th>
+                        <th>Status</th>
+                        <th>Updated</th>
+                        <th>Actions</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr th:each="c : ${contents.content}">
+                        <td><a th:href="@{/contents/{id}(id=${c.id})}" th:text="${c.title}">Title</a></td>
+                        <td th:text="${c.author.name}">Author</td>
+                        <td th:text="${c.category != null ? c.category.name : '—'}">—</td>
+                        <td>
+                            <span class="badge" th:classappend="'badge-' + ${#strings.toLowerCase(c.status.name())}"
+                                  th:text="${c.status}">STATUS</span>
+                        </td>
+                        <td class="text-sm" th:text="${#temporals.format(c.updatedAt, 'MMM dd, yyyy')}">Date</td>
+                        <td class="flex gap-2">
+                            <a th:href="@{/contents/{id}/edit(id=${c.id})}" class="btn btn-outline btn-sm">Edit</a>
+                            <a th:href="@{/contents/{id}/workflow(id=${c.id})}" class="btn btn-outline btn-sm">Workflow</a>
+                        </td>
+                    </tr>
+                    <tr th:if="${contents.totalElements == 0}">
+                        <td colspan="6" class="text-muted" style="text-align:center;padding:2rem;">No content found.</td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="flex gap-2 mt-3" th:if="${contents.totalPages > 1}">
+            <a th:if="${contents.hasPrevious()}" th:href="@{/contents(page=${contents.number - 1}, status=${currentStatus}, q=${query})}" class="btn btn-outline btn-sm">Previous</a>
+            <span class="text-sm text-muted" style="padding:0.4rem;" th:text="'Page ' + (${contents.number}+1) + ' of ' + ${contents.totalPages}"></span>
+            <a th:if="${contents.hasNext()}" th:href="@{/contents(page=${contents.number + 1}, status=${currentStatus}, q=${query})}" class="btn btn-outline btn-sm">Next</a>
+        </div>
+    </main>
+</div>
+</body>
+</html>
