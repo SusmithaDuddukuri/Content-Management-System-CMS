@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:fragment="head(title)">
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1"/>
+    <title th:text="${title} + ' | CMS'">CMS</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}"/>
+</head>
+<body>
+<aside th:fragment="sidebar" class="sidebar">
+    <div class="brand">📝 CMS Pro</div>
+    <nav>
+        <a th:href="@{/dashboard}">📊 Dashboard</a>
+        <a th:href="@{/contents}">📄 Content</a>
+        <a th:href="@{/categories}">📁 Categories</a>
+        <a th:href="@{/tags}">🏷️ Tags</a>
+        <a th:href="@{/media}">🖼️ Media</a>
+        <a th:href="@{/comments}">💬 Comments</a>
+        <a th:href="@{/seo}">🔍 SEO</a>
+        <a sec:authorize="hasRole('ADMIN')" th:href="@{/users}">👥 Users</a>
+        <a th:href="@{/users/profile}">👤 Profile</a>
+        <form th:action="@{/logout}" method="post" style="margin:0;">
+            <button type="submit" style="background:none;border:none;color:#cbd5e1;padding:0.7rem 1.25rem;width:100%;text-align:left;cursor:pointer;font-size:1rem;">🚪 Logout</button>
+        </form>
+    </nav>
+</aside>
+</body>
+</html>

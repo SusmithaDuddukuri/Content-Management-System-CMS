@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{fragments/layout :: head('Dashboard')}"></head>
+<body>
+<div class="app-layout">
+    <aside th:replace="~{fragments/layout :: sidebar}"></aside>
+    <main class="main">
+        <div class="topbar">
+            <h1>Dashboard</h1>
+            <div class="flex items-center gap-2">
+                <span class="text-sm text-muted" th:if="${currentUser}" th:text="'Welcome, ' + ${currentUser.name}"></span>
+                <a th:href="@{/contents/create}" class="btn btn-primary btn-sm">+ New Content</a>
+            </div>
+        </div>
+
+        <div th:if="${success}" class="alert alert-success" th:text="${success}"></div>
+
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="label">Total Content</div>
+                <div class="value" th:text="${totalContent}">0</div>
+            </div>
+            <div class="stat-card">
+                <div class="label">📝 Draft</div>
+                <div class="value" th:text="${draftCount}">0</div>
+            </div>
+            <div class="stat-card">
+                <div class="label">⏳ Pending</div>
+                <div class="value" th:text="${pendingCount}">0</div>
+            </div>
+            <div class="stat-card">
+                <div class="label">✅ Published</div>
+                <div class="value" th:text="${publishedCount}">0</div>
+            </div>
+            <div class="stat-card">
+                <div class="label">📅 Scheduled</div>
+                <div class="value" th:text="${scheduledCount}">0</div>
+            </div>
+            <div class="stat-card">
+                <div class="label">👤 Authors</div>
+                <div class="value" th:text="${authorCount}">0</div>
+            </div>
+            <div class="stat-card">
+                <div class="label">💬 Comments</div>
+                <div class="value" th:text="${commentCount}">0</div>
+                <div class="sub" th:text="${pendingComments} + ' pending moderation'"></div>
+            </div>
+            <div class="stat-card">
+                <div class="label">🖼️ Media</div>
+                <div class="value" th:text="${mediaCount}">0</div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header">
+                <span>📄 Recent Content</span>
+                <a th:href="@{/contents}" class="btn btn-outline btn-sm">View All</a>
+            </div>
+            <div class="card-body" style="padding:0;">
+                <table>
+                    <thead>
+                    <tr>
+                        <th>Title</th>
+                        <th>Author</th>
+                        <th>Status</th>
+                        <th>Updated</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr th:each="c : ${recentContent}">
+                        <td><a th:href="@{/contents/{id}(id=${c.id})}" th:text="${c.title}">Title</a></td>
+                        <td th:text="${c.author.name}">Author</td>
+                        <td>
+                            <span class="badge" th:classappend="'badge-' + ${#strings.toLowerCase(c.status.name())}"
+                                  th:text="${c.status}">STATUS</span>
+                        </td>
+                        <td class="text-sm text-muted" th:text="${#temporals.format(c.updatedAt, 'MMM dd, yyyy')}">Date</td>
+                    </tr>
+                    <tr th:if="${#lists.isEmpty(recentContent)}">
+                        <td colspan="4" class="text-muted" style="text-align:center;padding:2rem;">No content yet. Create your first post!</td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </main>
+</div>
+</body>
+</html>

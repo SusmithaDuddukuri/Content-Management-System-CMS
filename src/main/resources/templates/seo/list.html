@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('SEO Management')}"></head>
+<body>
+<div class="app-layout">
+    <aside th:replace="~{fragments/layout :: sidebar}"></aside>
+    <main class="main">
+        <div class="topbar">
+            <h1>SEO Management</h1>
+        </div>
+
+        <div th:if="${success}" class="alert alert-success" th:text="${success}"></div>
+        <div th:if="${error}" class="alert alert-error" th:text="${error}"></div>
+
+        <div class="card">
+            <div class="card-header">Saved SEO Metadata</div>
+            <div class="card-body" style="padding:0;">
+                <table>
+                    <thead>
+                    <tr>
+                        <th>Content</th>
+                        <th>Meta Title</th>
+                        <th>Meta Description</th>
+                        <th>Keywords</th>
+                        <th>Actions</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr th:each="s : ${seoList}">
+                        <td th:text="${s.content != null ? s.content.title : '—'}">Title</td>
+                        <td th:text="${s.metaTitle}">Meta title</td>
+                        <td th:text="${s.metaDescription != null ? #strings.abbreviate(s.metaDescription, 60) : '—'}">Desc</td>
+                        <td th:text="${s.metaKeywords}">Keywords</td>
+                        <td class="flex gap-2">
+                            <a th:if="${s.content != null}" th:href="@{/seo/edit/{id}(id=${s.content.id})}"
+                               class="btn btn-outline btn-sm">Edit</a>
+                            <form th:action="@{/seo/{id}/delete(id=${s.id})}" method="post" style="display:inline;"
+                                  onsubmit="return confirm('Delete this SEO entry?');">
+                                <button type="submit" class="btn btn-danger btn-sm">Delete</button>
+                            </form>
+                        </td>
+                    </tr>
+                    <tr th:if="${#lists.isEmpty(seoList)}">
+                        <td colspan="5" class="text-muted" style="text-align:center;padding:1.5rem;">
+                            No SEO metadata yet. Add from content below.
+                        </td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header">Content without SEO</div>
+            <div class="card-body" style="padding:0;">
+                <table>
+                    <thead>
+                    <tr>
+                        <th>Title</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr th:each="c : ${contentsWithoutSeo}">
+                        <td th:text="${c.title}">Title</td>
+                        <td>
+                            <span class="badge" th:classappend="'badge-' + ${#strings.toLowerCase(c.status.name())}"
+                                  th:text="${c.status}">STATUS</span>
+                        </td>
+                        <td>
+                            <a th:href="@{/seo/edit/{id}(id=${c.id})}" class="btn btn-primary btn-sm">Add SEO</a>
+                        </td>
+                    </tr>
+                    <tr th:if="${#lists.isEmpty(contentsWithoutSeo)}">
+                        <td colspan="3" class="text-muted" style="text-align:center;padding:1.5rem;">
+                            All content has SEO metadata.
+                        </td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </main>
+</div>
+</body>
+</html>

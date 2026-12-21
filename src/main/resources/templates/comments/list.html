@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Comments')}"></head>
+<body>
+<div class="app-layout">
+    <aside th:replace="~{fragments/layout :: sidebar}"></aside>
+    <main class="main">
+        <div class="topbar"><h1>Comments Moderation</h1></div>
+        <div th:if="${success}" class="alert alert-success" th:text="${success}"></div>
+
+        <div class="flex gap-2 mb-2">
+            <a th:href="@{/comments}" class="btn btn-sm" th:classappend="${currentStatus == null} ? 'btn-primary' : 'btn-outline'">All</a>
+            <a th:href="@{/comments(status='PENDING')}" class="btn btn-sm" th:classappend="${currentStatus == 'PENDING'} ? 'btn-primary' : 'btn-outline'">Pending</a>
+            <a th:href="@{/comments(status='APPROVED')}" class="btn btn-sm" th:classappend="${currentStatus == 'APPROVED'} ? 'btn-primary' : 'btn-outline'">Approved</a>
+            <a th:href="@{/comments(status='SPAM')}" class="btn btn-sm" th:classappend="${currentStatus == 'SPAM'} ? 'btn-primary' : 'btn-outline'">Spam</a>
+        </div>
+
+        <div class="card">
+            <div class="card-body" style="padding:0;">
+                <table>
+                    <thead>
+                    <tr><th>Content</th><th>User</th><th>Comment</th><th>Status</th><th>Date</th><th>Actions</th></tr>
+                    </thead>
+                    <tbody>
+                    <tr th:each="c : ${comments.content}">
+                        <td th:text="${c.content.title}"></td>
+                        <td th:text="${c.user != null ? c.user.name : 'Guest'}"></td>
+                        <td th:text="${#strings.abbreviate(c.comment, 60)}"></td>
+                        <td>
+                            <span class="badge"
+                                  th:classappend="${c.status == 'APPROVED'} ? 'badge-approved' : (${c.status == 'SPAM'} ? 'badge-spam' : 'badge-pending')"
+                                  th:text="${c.status}"></span>
+                        </td>
+                        <td class="text-sm" th:text="${#temporals.format(c.createdAt, 'MMM dd, yyyy')}"></td>
+                        <td class="flex gap-2">
+                            <form th:action="@{/comments/{id}/moderate(id=${c.id})}" method="post" style="display:inline;">
+                                <input type="hidden" name="status" value="APPROVED"/>
+                                <button type="submit" class="btn btn-success btn-sm">Approve</button>
+                            </form>
+                            <form th:action="@{/comments/{id}/moderate(id=${c.id})}" method="post" style="display:inline;">
+                                <input type="hidden" name="status" value="SPAM"/>
+                                <button type="submit" class="btn btn-warning btn-sm">Spam</button>
+                            </form>
+                            <form th:action="@{/comments/{id}/delete(id=${c.id})}" method="post" style="display:inline;">
+                                <button type="submit" class="btn btn-danger btn-sm">Delete</button>
+                            </form>
+                        </td>
+                    </tr>
+                    <tr th:if="${comments.totalElements == 0}">
+                        <td colspan="6" class="text-muted" style="text-align:center;padding:2rem;">No comments.</td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </main>
+</div>
+</body>
+</html>

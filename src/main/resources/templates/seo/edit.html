@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Edit SEO')}"></head>
+<body>
+<div class="app-layout">
+    <aside th:replace="~{fragments/layout :: sidebar}"></aside>
+    <main class="main">
+        <div class="topbar">
+            <h1>Edit SEO Metadata</h1>
+            <a th:href="@{/seo}" class="btn btn-outline btn-sm">← Back</a>
+        </div>
+
+        <div class="card">
+            <div class="card-header" th:text="'Content: ' + ${content.title}">Content</div>
+            <div class="card-body">
+                <form th:action="@{/seo/edit/{id}(id=${content.id})}" method="post">
+                    <div class="form-group">
+                        <label>Meta Title</label>
+                        <input type="text" name="metaTitle" class="form-control"
+                               th:value="${seo.metaTitle}"
+                               placeholder="SEO title (recommended under 60 characters)"/>
+                    </div>
+                    <div class="form-group">
+                        <label>Meta Description</label>
+                        <textarea name="metaDescription" class="form-control" rows="3"
+                                  th:text="${seo.metaDescription}"
+                                  placeholder="SEO description (recommended under 160 characters)"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label>Meta Keywords</label>
+                        <input type="text" name="metaKeywords" class="form-control"
+                               th:value="${seo.metaKeywords}"
+                               placeholder="keyword1, keyword2, keyword3"/>
+                    </div>
+                    <div class="form-group">
+                        <label>Canonical URL</label>
+                        <input type="text" name="canonicalUrl" class="form-control"
+                               th:value="${seo.canonicalUrl}"
+                               placeholder="https://example.com/your-page-slug"/>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Save SEO</button>
+                </form>
+            </div>
+        </div>
+    </main>
+</div>
+</body>
+</html>
