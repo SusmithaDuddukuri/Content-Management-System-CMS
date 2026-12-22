@@ -3,10 +3,10 @@
 - **Task ID:** Task 3 – Java Full Stack Development
 - **Student Code:** DAS015278
 - **Company:** Data Alcott Systems
-- **Task Link:** [https://www.freeinternships.in/blog/](https://www.freeinternships.in/blog/)
-- **GitHub:** [https://github.com/SusmithaDuddukuri/Content-Management-System-CMS-](https://github.com/SusmithaDuddukuri/Content-Management-System-CMS-)
-- **YouTube Demo:** Add your YouTube demonstration link here
-- **Live URL:** Not deployed
+- **Task Link:** www.freeinternships.in/blog/content-management-system
+- **GitHub:** https://github.com/SusmithaDuddukuri/Content-Management-System-CMS.git
+- **YouTube Demo:** https://youtu.be/Ani0rQeJN4Y?si=DmZQgaapfD7V3uG-
+- **Live URL:** https://content-management-system-cms-1850.onrender.com
 
 ---
 
@@ -248,7 +248,7 @@ Screenshots demonstrating the application's functionality are available in the `
 
 **Task Link (add in YouTube description and this README):**
 
-[https://www.freeinternships.in/blog/](https://www.freeinternships.in/blog/)
+https://www.freeinternships.in/java-full-stack-internship/free-java-internship-online-content-management-system-jv-mc-001.php
 
 ---
 
