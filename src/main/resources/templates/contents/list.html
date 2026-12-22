@@ -32,6 +32,7 @@
                         <th>Author</th>
                         <th>Category</th>
                         <th>Status</th>
+                        <th>Scheduled For</th>
                         <th>Updated</th>
                         <th>Actions</th>
                     </tr>
@@ -45,6 +46,9 @@
                             <span class="badge" th:classappend="'badge-' + ${#strings.toLowerCase(c.status.name())}"
                                   th:text="${c.status}">STATUS</span>
                         </td>
+                        <td th:text="${c.scheduledAt != null
+                            ? #temporals.format(c.scheduledAt, 'dd-MM-yyyy HH:mm')
+                            : '—'}">—</td>
                         <td class="text-sm" th:text="${#temporals.format(c.updatedAt, 'MMM dd, yyyy')}">Date</td>
                         <td class="flex gap-2">
                             <a th:href="@{/contents/{id}/edit(id=${c.id})}" class="btn btn-outline btn-sm">Edit</a>
@@ -52,7 +56,7 @@
                         </td>
                     </tr>
                     <tr th:if="${contents.totalElements == 0}">
-                        <td colspan="6" class="text-muted" style="text-align:center;padding:2rem;">No content found.</td>
+                        <td colspan="7" class="text-muted" style="text-align:center;padding:2rem;">No content found.</td>
                     </tr>
                     </tbody>
                 </table>

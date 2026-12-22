@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Profile')}"></head>
+<body>
+<div class="app-layout">
+    <aside th:replace="~{fragments/layout :: sidebar}"></aside>
+    <main class="main">
+        <div class="topbar"><h1>My Profile</h1></div>
+        <div class="card">
+            <div class="card-body">
+                <p><strong>Name:</strong> <span th:text="${user.name}"></span></p>
+                <p><strong>Email:</strong> <span th:text="${user.email}"></span></p>
+                <p><strong>Role:</strong>
+                    <span class="badge" th:classappend="'badge-' + ${#strings.toLowerCase(user.role.name())}"
+                          th:text="${user.role}"></span>
+                </p>
+                <p th:if="${user.bio}"><strong>Bio:</strong> <span th:text="${user.bio}"></span></p>
+                <p class="text-sm text-muted" th:text="'Joined ' + ${#temporals.format(user.createdAt, 'MMM dd, yyyy')}"></p>
+            </div>
+        </div>
+    </main>
+</div>
+</body>
+</html>

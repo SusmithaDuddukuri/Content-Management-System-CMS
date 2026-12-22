@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Categories')}"></head>
+<body>
+<div class="app-layout">
+    <aside th:replace="~{fragments/layout :: sidebar}"></aside>
+    <main class="main">
+        <div class="topbar">
+            <h1>Categories</h1>
+            <a th:href="@{/categories/create}" class="btn btn-primary">
+                + New Category
+            </a>
+        </div>
+
+        <div th:if="${success}" class="alert alert-success"
+             th:text="${success}"></div>
+        <div th:if="${error}" class="alert alert-error"
+             th:text="${error}"></div>
+
+        <div class="card">
+            <div class="card-body" style="padding:0;">
+                <table>
+                    <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Slug</th>
+                        <th>Description</th>
+                        <th>Actions</th>
+                    </tr>
+                    </thead>
+
+                    <tbody>
+                    <tr th:each="cat : ${categories}">
+                        <td th:text="${cat.name}"></td>
+                        <td class="text-muted" th:text="${cat.slug}"></td>
+                        <td th:text="${cat.description}"></td>
+
+                        <td class="flex gap-2">
+                            <a th:href="@{/categories/{id}/edit(id=${cat.id})}"
+                               class="btn btn-outline btn-sm">
+                                Edit
+                            </a>
+
+                            <form th:action="@{/categories/{id}/delete(id=${cat.id})}"
+                                  method="post"
+                                  onsubmit="return confirm('Delete this category?');">
+
+                                <button type="submit"
+                                        class="btn btn-danger btn-sm">
+                                    Delete
+                                </button>
+                            </form>
+                        </td>
+                    </tr>
+
+                    <tr th:if="${#lists.isEmpty(categories)}">
+                        <td colspan="4"
+                            style="text-align:center;padding:2rem;">
+                            No categories yet.
+                        </td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </main>
+</div>
+</body>
+</html>

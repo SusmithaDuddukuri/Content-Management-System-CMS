@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Edit Category')}"></head>
+<body>
+<div class="app-layout">
+    <aside th:replace="~{fragments/layout :: sidebar}"></aside>
+
+    <main class="main">
+        <div class="topbar">
+            <h1>Edit Category</h1>
+            <a th:href="@{/categories}"
+               class="btn btn-outline btn-sm">Back</a>
+        </div>
+
+        <div class="card">
+            <div class="card-body">
+
+                <form th:action="@{/categories/{id}/edit(id=${category.id})}"
+                      method="post">
+
+                    <div class="form-group">
+                        <label for="name">Category Name *</label>
+                        <input id="name"
+                               type="text"
+                               name="name"
+                               class="form-control"
+                               th:value="${category.name}"
+                               maxlength="150"
+                               required/>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="description">Description</label>
+                        <textarea id="description"
+                                  name="description"
+                                  class="form-control"
+                                  rows="4"
+                                  th:text="${category.description}">
+                        </textarea>
+                    </div>
+
+                    <button type="submit"
+                            class="btn btn-primary">
+                        Save Changes
+                    </button>
+
+                    <a th:href="@{/categories}"
+                       class="btn btn-outline">
+                        Cancel
+                    </a>
+
+                </form>
+
+            </div>
+        </div>
+    </main>
+</div>
+</body>
+</html>

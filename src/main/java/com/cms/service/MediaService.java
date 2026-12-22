@@ -1,3 +1,4 @@
+
 package com.cms.service;
 
 import com.cms.model.Media;
@@ -32,7 +33,9 @@ public class MediaService {
     }
 
     public Page<Media> findAll(int page, int size) {
-        return mediaRepository.findAll(PageRequest.of(page, size, Sort.by("createdAt").descending()));
+        return mediaRepository.findAll(
+                PageRequest.of(page, size, Sort.by("createdAt").descending())
+        );
     }
 
     public Optional<Media> findById(Long id) {
@@ -43,24 +46,50 @@ public class MediaService {
         return mediaRepository.count();
     }
 
+    private Path getUploadDirectory() throws IOException {
+        Path directory = Paths.get(uploadDir).toAbsolutePath().normalize();
+        Files.createDirectories(directory);
+        return directory;
+    }
+
     @Transactional
     public Media upload(MultipartFile file, User user) throws IOException {
-        Path dir = Paths.get(uploadDir);
-        if (!Files.exists(dir)) {
-            Files.createDirectories(dir);
+
+        if (file == null || file.isEmpty()) {
+            throw new IllegalArgumentException("Please select a file.");
         }
 
-        String original = file.getOriginalFilename();
-        String ext = "";
-        if (original != null && original.contains(".")) {
-            ext = original.substring(original.lastIndexOf("."));
+        Path directory = getUploadDirectory();
+
+        String original = Paths.get(
+                file.getOriginalFilename() == null
+                        ? "uploaded-file"
+                        : file.getOriginalFilename()
+        ).getFileName().toString();
+
+        String extension = "";
+
+        int dot = original.lastIndexOf(".");
+        if (dot >= 0) {
+            extension = original.substring(dot);
         }
-        String storedName = UUID.randomUUID() + ext;
-        Path target = dir.resolve(storedName);
-        Files.copy(file.getInputStream(), target, StandardCopyOption.REPLACE_EXISTING);
+
+        String storedName = UUID.randomUUID() + extension;
+
+        Path target = directory.resolve(storedName).normalize();
+
+        if (!target.startsWith(directory)) {
+            throw new IllegalArgumentException("Invalid file name.");
+        }
+
+        Files.copy(
+                file.getInputStream(),
+                target,
+                StandardCopyOption.REPLACE_EXISTING
+        );
 
         Media media = new Media();
-        media.setFileName(original != null ? original : storedName);
+        media.setFileName(original);
         media.setFileUrl("/uploads/" + storedName);
         media.setFileSize(file.getSize());
         media.setMimeType(file.getContentType());
@@ -70,14 +99,42 @@ public class MediaService {
         return mediaRepository.save(media);
     }
 
+    public Path getFilePath(Media media) {
+
+        if (media.getFileUrl() == null || media.getFileUrl().isBlank()) {
+            throw new IllegalArgumentException("Media file path is empty.");
+        }
+
+        String relativePath = media.getFileUrl()
+                .replaceFirst("^/uploads/?", "");
+
+        if (relativePath.isBlank() || relativePath.contains("\\")) {
+            throw new IllegalArgumentException("Invalid media file path.");
+        }
+
+        Path basePath = Paths.get(uploadDir)
+                .toAbsolutePath()
+                .normalize();
+
+        Path filePath = basePath.resolve(relativePath).normalize();
+
+        if (!filePath.startsWith(basePath)) {
+            throw new IllegalArgumentException("Invalid media file path.");
+        }
+
+        return filePath;
+    }
+
     @Transactional
     public void delete(Long id) {
-        mediaRepository.findById(id).ifPresent(m -> {
+        mediaRepository.findById(id).ifPresent(media -> {
             try {
-                Path path = Paths.get(uploadDir).resolve(Paths.get(m.getFileUrl()).getFileName());
-                Files.deleteIfExists(path);
-            } catch (IOException ignored) {}
-            mediaRepository.delete(m);
+                Files.deleteIfExists(getFilePath(media));
+            } catch (IOException e) {
+                throw new RuntimeException("Unable to delete media file.", e);
+            }
+
+            mediaRepository.delete(media);
         });
     }
 

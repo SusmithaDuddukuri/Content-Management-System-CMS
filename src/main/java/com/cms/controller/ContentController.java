@@ -142,17 +142,48 @@ public class ContentController {
     }
 
     @PostMapping("/{id}/schedule")
-    public String schedule(@PathVariable Long id,
-                           @RequestParam String scheduledAt,
-                           RedirectAttributes ra) {
-        try {
-            LocalDateTime dt = LocalDateTime.parse(scheduledAt);
-            contentService.schedule(id, dt);
-            ra.addFlashAttribute("success", "Content scheduled.");
-        } catch (Exception e) {
-            ra.addFlashAttribute("error", "Invalid schedule date.");
+    public String schedule(
+        @PathVariable Long id,
+        @RequestParam String scheduleDate,
+        @RequestParam String scheduleTime,
+        RedirectAttributes ra) {
+            try {
+                java.time.LocalDate date =
+                java.time.LocalDate.parse(scheduleDate);
+
+                java.time.LocalTime time =
+                java.time.LocalTime.parse(scheduleTime);
+
+                LocalDateTime scheduledAt =
+                LocalDateTime.of(date, time)
+                        .withSecond(0)
+                        .withNano(0);
+
+                if (!scheduledAt.isAfter(LocalDateTime.now())) {
+                    throw new IllegalArgumentException(
+                    "Please select a future date and time."
+                    );
+                }
+
+                contentService.schedule(id, scheduledAt);
+
+                ra.addFlashAttribute(
+                    "success",
+                    "Content scheduled successfully for "
+                        + scheduledAt.toLocalDate()
+                        + " at "
+                        + scheduledAt.toLocalTime()
+                );
+
+            } catch (Exception e) {
+
+                ra.addFlashAttribute(
+                   "error",
+                   "Scheduling failed: " + e.getMessage()
+                );
         }
-        return "redirect:/contents/" + id;
+
+            return "redirect:/contents/" + id + "/workflow";
     }
 
     @PostMapping("/{id}/delete")

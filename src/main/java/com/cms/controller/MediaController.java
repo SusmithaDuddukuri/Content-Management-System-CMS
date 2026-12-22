@@ -1,14 +1,24 @@
+
 package com.cms.controller;
 
+import com.cms.model.Media;
 import com.cms.model.User;
 import com.cms.service.MediaService;
 import com.cms.service.UserService;
+import org.springframework.core.io.Resource;
+import org.springframework.core.io.UrlResource;
+import org.springframework.http.HttpHeaders;
+import org.springframework.http.MediaType;
+import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.Authentication;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
+
+import java.nio.file.Files;
+import java.nio.file.Path;
 
 @Controller
 @RequestMapping("/media")
@@ -44,6 +54,39 @@ public class MediaController {
             ra.addFlashAttribute("error", "Upload failed: " + e.getMessage());
         }
         return "redirect:/media";
+    }
+
+    @GetMapping("/{id}/view")
+    public ResponseEntity<Resource> view(@PathVariable Long id) {
+        try {
+            Media media = mediaService.findById(id)
+                    .orElseThrow(() -> new RuntimeException("Media record not found"));
+
+            Path filePath = mediaService.getFilePath(media);
+
+            if (!Files.exists(filePath) || !Files.isRegularFile(filePath)) {
+                return ResponseEntity.notFound().build();
+            }
+
+            Resource resource = new UrlResource(filePath.toUri());
+
+            String contentType = media.getMimeType();
+            if (contentType == null || contentType.isBlank()) {
+                contentType = Files.probeContentType(filePath);
+            }
+            if (contentType == null) {
+                contentType = MediaType.APPLICATION_OCTET_STREAM_VALUE;
+            }
+
+            return ResponseEntity.ok()
+                    .contentType(MediaType.parseMediaType(contentType))
+                    .header(HttpHeaders.CONTENT_DISPOSITION,
+                            "inline; filename=\"" + media.getFileName().replace("\"", "") + "\"")
+                    .body(resource);
+
+        } catch (Exception e) {
+            return ResponseEntity.notFound().build();
+        }
     }
 
     @PostMapping("/{id}/delete")

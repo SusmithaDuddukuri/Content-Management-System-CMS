@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Users')}"></head>
+<body>
+<div class="app-layout">
+    <aside th:replace="~{fragments/layout :: sidebar}"></aside>
+    <main class="main">
+        <div class="topbar"><h1>User Management</h1></div>
+        <div th:if="${success}" class="alert alert-success" th:text="${success}"></div>
+
+        <div class="card">
+            <div class="card-body" style="padding:0;">
+                <table>
+                    <thead>
+                    <tr><th>Name</th><th>Email</th><th>Role</th><th>Joined</th><th>Change Role</th></tr>
+                    </thead>
+                    <tbody>
+                    <tr th:each="u : ${users}">
+                        <td th:text="${u.name}"></td>
+                        <td th:text="${u.email}"></td>
+                        <td>
+                            <span class="badge" th:classappend="'badge-' + ${#strings.toLowerCase(u.role.name())}"
+                                  th:text="${u.role}"></span>
+                        </td>
+                        <td class="text-sm" th:text="${#temporals.format(u.createdAt, 'MMM dd, yyyy')}"></td>
+                        <td>
+                            <form th:action="@{/users/{id}/role(id=${u.id})}" method="post" class="flex gap-2 items-center">
+                                <select name="role" class="form-control" style="max-width:140px;">
+                                    <option th:each="r : ${roles}" th:value="${r}" th:text="${r}"
+                                            th:selected="${r == u.role}"></option>
+                                </select>
+                                <button type="submit" class="btn btn-outline btn-sm">Update</button>
+                            </form>
+                        </td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </main>
+</div>
+</body>
+</html>

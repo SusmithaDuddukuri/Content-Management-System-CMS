@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Tags')}"></head>
+<body>
+<div class="app-layout">
+    <aside th:replace="~{fragments/layout :: sidebar}"></aside>
+    <main class="main">
+        <div class="topbar"><h1>Tags</h1></div>
+        <div th:if="${success}" class="alert alert-success" th:text="${success}"></div>
+        <div th:if="${error}" class="alert alert-error" th:text="${error}"></div>
+
+        <div class="card">
+            <div class="card-header">Add Tag</div>
+            <div class="card-body">
+                <form th:action="@{/tags/create}" method="post" class="flex gap-2 items-center">
+                    <input type="text" name="name" class="form-control" placeholder="Tag name" required style="max-width:280px;"/>
+                    <button type="submit" class="btn btn-primary btn-sm">Add</button>
+                </form>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-body" style="padding:0;">
+                <table>
+                    <thead><tr><th>Name</th><th>Slug</th><th>Actions</th></tr></thead>
+                    <tbody>
+                    <tr th:each="tag : ${tags}">
+                        <td>
+                            <form th:action="@{/tags/{id}/edit(id=${tag.id})}" method="post" class="flex gap-2 items-center">
+                                <input type="text" name="name" class="form-control" th:value="${tag.name}" required style="max-width:200px;"/>
+                                <button type="submit" class="btn btn-outline btn-sm">Save</button>
+                            </form>
+                        </td>
+                        <td class="text-muted" th:text="${tag.slug}"></td>
+                        <td>
+                            <form th:action="@{/tags/{id}/delete(id=${tag.id})}" method="post" style="display:inline;"
+                                  onsubmit="return confirm('Delete this tag?');">
+                                <button type="submit" class="btn btn-danger btn-sm">Delete</button>
+                            </form>
+                        </td>
+                    </tr>
+                    <tr th:if="${#lists.isEmpty(tags)}">
+                        <td colspan="3" class="text-muted" style="text-align:center;padding:2rem;">No tags yet.</td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </main>
+</div>
+</body>
+</html>

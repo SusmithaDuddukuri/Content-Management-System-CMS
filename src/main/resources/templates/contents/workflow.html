@@ -1,49 +1,157 @@
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org">
+
 <head th:replace="~{fragments/layout :: head('Publishing Workflow')}"></head>
+
 <body>
+
 <div class="app-layout">
+
     <aside th:replace="~{fragments/layout :: sidebar}"></aside>
+
     <main class="main">
+
         <div class="topbar">
             <h1>Publishing Workflow</h1>
-            <a th:href="@{/contents/{id}(id=${content.id})}" class="btn btn-outline btn-sm">← Back</a>
+
+            <a th:href="@{/contents/{id}(id=${content.id})}"
+               class="btn btn-outline btn-sm">
+                Back
+            </a>
         </div>
 
-        <div th:if="${success}" class="alert alert-success" th:text="${success}"></div>
-        <div th:if="${error}" class="alert alert-error" th:text="${error}"></div>
+        <div th:if="${success}"
+             class="alert alert-success"
+             th:text="${success}">
+        </div>
+
+        <div th:if="${error}"
+             class="alert alert-error"
+             th:text="${error}">
+        </div>
 
         <div class="card">
-            <div class="card-header" th:text="${content.title}">Title</div>
+
+            <div class="card-header"
+                 th:text="${content.title}">
+            </div>
+
             <div class="card-body">
-                <p class="text-sm text-muted mb-2">Current status:</p>
+
+                <p class="text-sm text-muted">
+                    Current status:
+                </p>
+
                 <div class="workflow-steps">
-                    <div class="workflow-step" th:each="s : ${statuses}"
+
+                    <div class="workflow-step"
+                         th:each="s : ${statuses}"
                          th:classappend="${s == content.status} ? 'active'"
-                         th:text="${s}">STATUS</div>
+                         th:text="${s}">
+                    </div>
+
                 </div>
 
-                <p class="mt-3 mb-2"><strong>Change status:</strong></p>
-                <div class="flex gap-2" style="flex-wrap:wrap;">
-                    <form th:each="s : ${statuses}" th:action="@{/contents/{id}/status(id=${content.id})}" method="post" style="display:inline;">
-                        <input type="hidden" name="status" th:value="${s}"/>
-                        <button type="submit" class="btn btn-sm"
-                                th:classappend="${s == content.status} ? 'btn-primary' : 'btn-outline'"
+                <div th:if="${content.scheduledAt != null}"
+                     class="mt-3 mb-2">
+
+                    <strong>Scheduled for:</strong>
+
+                    <span th:text="${#temporals.format(
+                        content.scheduledAt,
+                        'dd/MM/yyyy HH:mm'
+                    )}">
+                    </span>
+
+                </div>
+
+                <hr style="margin:1.5rem 0;"/>
+
+                <p><strong>Change status</strong></p>
+
+                <div class="flex gap-2"
+                     style="flex-wrap:wrap;">
+
+                    <form th:each="s : ${statuses}"
+                          th:if="${s.name() != 'SCHEDULED'}"
+                          th:action="@{/contents/{id}/status(id=${content.id})}"
+                          method="post">
+
+                        <input type="hidden"
+                               name="status"
+                               th:value="${s}"/>
+
+                        <button type="submit"
+                                class="btn btn-sm"
+                                th:classappend="${s == content.status}
+                                    ? 'btn-primary'
+                                    : 'btn-outline'"
                                 th:text="${s}"
-                                th:disabled="${s == content.status}"></button>
+                                th:disabled="${s == content.status}">
+                        </button>
+
                     </form>
+
                 </div>
 
-                <hr style="margin:1.5rem 0;border:none;border-top:1px solid #e2e8f0;"/>
+                <hr style="margin:1.5rem 0;"/>
 
-                <p class="mb-2"><strong>Schedule publication:</strong></p>
-                <form th:action="@{/contents/{id}/schedule(id=${content.id})}" method="post" class="flex gap-2 items-center">
-                    <input type="datetime-local" name="scheduledAt" class="form-control" style="max-width:240px;" required/>
-                    <button type="submit" class="btn btn-warning btn-sm">Schedule</button>
+                <h3>Schedule Publication</h3>
+
+                <form th:action="@{/contents/{id}/schedule(id=${content.id})}"
+                      method="post">
+
+                    <div class="form-group">
+
+                        <label for="scheduleDate">
+                            Publication Date
+                        </label>
+
+                        <input type="date"
+                               id="scheduleDate"
+                               name="scheduleDate"
+                               class="form-control"
+                               required
+                               th:value="${content.scheduledAt != null
+                                   ? #temporals.format(content.scheduledAt, 'yyyy-MM-dd')
+                                   : ''}"/>
+
+                    </div>
+
+                    <div class="form-group">
+
+                        <label for="scheduleTime">
+                            Publication Time
+                        </label>
+
+                        <input type="time"
+                               id="scheduleTime"
+                               name="scheduleTime"
+                               class="form-control"
+                               required
+                               th:value="${content.scheduledAt != null
+                                   ? #temporals.format(content.scheduledAt, 'HH:mm')
+                                   : ''}"/>
+
+                    </div>
+
+                    <button type="submit"
+                            class="btn btn-warning">
+                        Schedule Publication
+                    </button>
+
                 </form>
+
+                <p class="text-sm text-muted mt-2">
+                    Select a future publication date and time.
+                </p>
+
             </div>
         </div>
+
     </main>
+
 </div>
+
 </body>
 </html>
