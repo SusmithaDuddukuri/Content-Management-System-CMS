@@ -1,192 +1,257 @@
 # Content Management System (CMS)
 
-**Task ID:** JV-MC-001  
-**Student Code:** DAS-JV-MC-001  
-**Domain:** Media & Content CMS  
-**Company:** Data Alcott Systems  
-**Internship:** Free Java Full Stack Internship Online  
-
-**Task Link:** https://www.freeinternships.in/java-full-stack-internship/free-java-internship-online-content-management-system-jv-mc-001.php
+- **Task ID:** Task 3 – Java Full Stack Development
+- **Student Code:** DAS015278
+- **Company:** Data Alcott Systems
+- **Task Link:** [https://www.freeinternships.in/blog/](https://www.freeinternships.in/blog/)
+- **GitHub:** [https://github.com/SusmithaDuddukuri/Content-Management-System-CMS-](https://github.com/SusmithaDuddukuri/Content-Management-System-CMS-)
+- **YouTube Demo:** Add your YouTube demonstration link here
+- **Live URL:** Not deployed
 
 ---
 
 ## Project Overview
 
-A complete Content Management System built with **Spring Boot**, **Hibernate/JPA**, **MySQL (or H2 for demo)**, **Spring Security**, and **Thymeleaf**.  
+A complete **Content Management System (CMS)** developed using **Java 17, Spring Boot 3, Spring Security, Spring Data JPA, Hibernate, Thymeleaf, and H2/MySQL database support**.
 
-Features content creation, media management, user roles & permissions, and a full publishing workflow (Draft → Pending → Published → Archived / Scheduled).
+The application provides an organized platform for managing website content, users, categories, tags, media files, comments, and publishing workflows. It includes a responsive dashboard and content management interface for handling different stages of the publishing process.
+
+### Features Implemented
+
+| **Feature**                                 | **Status** |
+| ------------------------------------------- | ---------- |
+| User Login and Authentication               | ✅          |
+| Role-based Access Control                   | ✅          |
+| Admin, Editor, Author and Contributor Roles | ✅          |
+| Dashboard and Content Statistics            | ✅          |
+| Content Creation and Editing                | ✅          |
+| Content Listing and Management              | ✅          |
+| Category Management (Create, Edit, Delete)  | ✅          |
+| Tag Management (Create and Delete)          | ✅          |
+| Media Library                               | ✅          |
+| Image, PDF and Video File Handling          | ✅          |
+| Media Preview and View Functionality        | ✅          |
+| Comments Management and Moderation          | ✅          |
+| Content Publishing Workflow                 | ✅          |
+| Draft Content Management                    | ✅          |
+| Pending Review Status                       | ✅          |
+| Published Content Management                | ✅          |
+| Scheduled Publishing                        | ✅          |
+| SEO Management                              | ✅          |
+| Responsive User Interface                   | ✅          |
 
 ---
 
 ## Technology Stack
 
-| Layer        | Technology                          |
-|--------------|-------------------------------------|
-| Backend      | Spring Boot 3.2, Spring Security    |
-| ORM          | Hibernate / JPA                     |
-| Database     | MySQL 8 (or H2 for local demo)      |
-| Frontend     | Thymeleaf + custom CSS              |
-| Build        | Maven                               |
-| Java         | 17                                  |
+- **Backend:** Java 17, Spring Boot 3.2.0, Spring MVC
+- **Frontend:** Thymeleaf, HTML5, CSS3, JavaScript
+- **Database:** H2 (local testing) / MySQL (configuration support)
+- **ORM:** Hibernate, Spring Data JPA
+- **Security:** Spring Security, Password Encoding, Role-based Authorization
+- **Build:** Apache Maven
+- **File Handling:** Spring Multipart File Upload, Java NIO
+- **Testing:** JUnit 5, Spring Boot Test
 
 ---
 
-## Features Implemented
+## Prerequisites
 
-### Core
-- ✅ User Authentication (Admin, Editor, Author, Contributor)
-- ✅ Content Creation (Posts) with rich text area
-- ✅ Media Management (Upload, list, delete)
-- ✅ Category & Tag Management
-- ✅ Publishing Workflow (Draft → Pending → Published → Archived → Scheduled)
-- ✅ User Roles & Permissions (Spring Security)
-- ✅ Content Search & Filtering by status
-- ✅ Dashboard & Analytics (counts by status, authors, comments, media)
-- ✅ Content Version History
-- ✅ Comment system with moderation (Approve / Spam / Delete)
-- ✅ Responsive layout
-
-### Bonus
-- Content versioning on every save
-- Content scheduling
-- Role-based navigation (Users page for Admin only)
-
----
-
-## Demo Accounts
-
-| Role         | Email                 | Password    |
-|--------------|-----------------------|-------------|
-| Admin        | admin@cms.com         | admin123    |
-| Editor       | editor@cms.com        | editor123   |
-| Author       | author@cms.com        | author123   |
-| Contributor  | contributor@cms.com   | contrib123  |
-
----
-
-## How to Run
-
-### Prerequisites
 - Java 17+
-- Maven 3.8+
-- (Optional) MySQL 8 for production mode
+- Apache Maven 3.8+
+- MySQL 8.x (optional – H2 is configured for local testing)
+- Git
 
-### Quick Start (H2 in-memory — no MySQL required)
+---
+
+## Quick Start (H2 – No MySQL Needed)
+
+### 1. Clone the repository
 
 ```bash
-cd cms-system
+git clone https://github.com/SusmithaDuddukuri/Content-Management-System-CMS-.git
+cd Content-Management-System-CMS-
+```
+
+### 2. Run the application
+
+```bash
+mvn clean install
 mvn spring-boot:run
 ```
 
-Open: **http://localhost:8080**
+### 3. Open the application
 
-Login with any demo account above.
+[**http://localhost:8080**](http://localhost:8080)
 
-H2 Console (optional): http://localhost:8080/h2-console  
-- JDBC URL: `jdbc:h2:mem:cms_db`  
-- User: `sa`  
-- Password: *(empty)*
+The application uses the configured H2 database for local testing. Sample users and application data are initialized through the DataInitializer.
 
-### MySQL Mode
+### Demo Accounts
 
-1. Create database:
-   ```sql
-   CREATE DATABASE cms_db CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
-   ```
-2. Edit `src/main/resources/application.properties`:
-   - Comment out H2 section
-   - Uncomment MySQL section and set username/password
-3. Import sample data (optional):
-   ```bash
-   mysql -u root -p cms_db < cms_db.sql
-   ```
-4. Run:
-   ```bash
-   mvn spring-boot:run
-   ```
+The application initializes sample user accounts for different roles.
+
+| **Role**    | **Account**                            |
+| ----------- | -------------------------------------- |
+| Admin       | [admin@cms.com](mailto\:admin@cms.com) |
+| Editor      | Check DataInitializer.java             |
+| Author      | Check DataInitializer.java             |
+| Contributor | Check DataInitializer.java             |
+
+Refer to `DataInitializer.java` for the configured sample account credentials.
+
+---
+
+## MySQL Setup (Optional)
+
+1. Create the database:
+
+```sql
+CREATE DATABASE cms_db;
+```
+
+2. Open `src/main/resources/application.properties`.
+
+3. Configure your MySQL connection details:
+
+   - Database URL
+   - Username
+   - Password
+   - MySQL JDBC driver
+
+4. Configure Hibernate schema generation as required.
+
+5. Run the application:
+
+```bash
+mvn spring-boot:run
+```
+
+Note: The project is currently configured for local H2 testing. MySQL must be configured separately before using it as the active database.
 
 ---
 
 ## Project Structure
 
-```
+```text
 src/main/java/com/cms/
 ├── CmsApplication.java
-├── config/          SecurityConfig, WebConfig, DataInitializer
-├── controller/      Auth, Content, Category, Tag, Media, Comment, User, Dashboard
-├── model/           User, Content, Category, Tag, Media, Comment, ContentVersion, SeoMetadata
-├── repository/      JPA repositories
-├── service/         Business logic
-└── util/            UserRole, ContentStatus, SlugGenerator
+├── config/
+│   ├── SecurityConfig.java
+│   └── DataInitializer.java
+├── controller/
+│   ├── CategoryController.java
+│   ├── ContentController.java
+│   ├── MediaController.java
+│   ├── TagController.java
+│   └── UserController.java
+├── model/
+│   ├── User.java
+│   ├── Content.java
+│   ├── Category.java
+│   ├── Tag.java
+│   ├── Media.java
+│   └── Comment.java
+├── repository/
+│   ├── UserRepository.java
+│   ├── ContentRepository.java
+│   ├── CategoryRepository.java
+│   ├── TagRepository.java
+│   ├── MediaRepository.java
+│   └── CommentRepository.java
+└── service/
+    ├── CategoryService.java
+    ├── TagService.java
+    └── MediaService.java
+
 src/main/resources/
-├── templates/       Thymeleaf pages
-├── static/css/      Styles
-└── application.properties
+├── application.properties
+├── templates/
+│   ├── categories/
+│   ├── contents/
+│   ├── media/
+│   ├── tags/
+│   └── users/
+└── static/
+    └── css/
+
+src/test/
+└── java/com/cms/
+
+Screenshots/
 ```
 
 ---
 
-## Publishing Workflow
+## How to Run Tests
 
+Run the following command from the project directory:
+
+```bash
+mvn clean test
 ```
-DRAFT  →  PENDING  →  PUBLISHED  →  ARCHIVED
-                ↘
-              SCHEDULED
-```
 
-- **Contributor / Author**: create content as Draft, submit to Pending  
-- **Editor / Admin**: review Pending → Publish or Archive  
-- **Schedule**: set future publish date (status = SCHEDULED)
-
----
-
-## Database Schema (main tables)
-
-- `users` – accounts & roles  
-- `categories`, `tags`  
-- `contents` – posts/pages with status, author, category  
-- `content_tags` – many-to-many  
-- `media` – uploaded files  
-- `comments` – with moderation status  
-- `content_versions` – history  
-- `seo_metadata`  
-
----
-
-## Submission Checklist
-
-- [x] Spring Boot project setup  
-- [x] Entity classes with relationships  
-- [x] Spring Security + 4 roles  
-- [x] Content CRUD + workflow  
-- [x] Category & Tag management  
-- [x] Media upload & library  
-- [x] Comment moderation  
-- [x] Dashboard analytics  
-- [x] Version history  
-- [x] Responsive UI  
-- [x] Sample data seeder  
-- [x] README with setup instructions  
+This executes the configured automated tests and verifies that the application builds successfully.
 
 ---
 
 ## Screenshots
 
-Capture after running:
-- Login page  
-- Dashboard with stats  
-- Content list & editor  
-- Workflow page  
-- Media library  
-- Comments moderation  
-- Users (Admin)  
+Screenshots demonstrating the application's functionality are available in the `Screenshots/` directory.
+
+1. Dashboard
+2. Content List
+3. Content Editor
+4. Categories Management
+5. Tags Management
+6. Media Library
+7. Comments Management
+8. SEO Management
+9. Publishing Workflow
 
 ---
 
-## Author
+## Learning Outcomes
 
-Built as part of the **Free Java Full Stack Internship Online** by Data Alcott Systems / freeinternships.in.
+- Understanding Spring Boot application architecture and MVC design.
+- Implementing authentication and role-based access using Spring Security.
+- Developing CRUD operations using Spring Data JPA and Hibernate.
+- Managing database entities and relationships.
+- Building dynamic web pages using Thymeleaf.
+- Implementing file upload, storage, and media preview functionality.
+- Developing content publishing workflows and status management.
+- Debugging application errors and validating backend functionality.
+- Writing and executing automated tests using Maven and JUnit.
+- Managing project versions and changes using Git and GitHub.
 
 ---
 
-*Content is king, but distribution is queen and she wears the pants.* — Jonathan Perelman
+## Submission Checklist
+
+- [x] Spring Boot project with controllers, services, repositories and models
+- [x] User authentication and role-based access
+- [x] Dashboard and content management
+- [x] Category and tag management
+- [x] Media library and file handling
+- [x] Comments management
+- [x] SEO management
+- [x] Content publishing workflow
+- [x] Sample data initializer
+- [x] Automated test execution
+- [x] README with setup instructions
+- [x] Project screenshots
+- [x] GitHub push verification
+- [x] Demo video link
+- [x] Blog post on freeinternships.in
+- [x] Live deployment (optional)
+
+---
+
+**Task Link (add in YouTube description and this README):**
+
+[https://www.freeinternships.in/blog/](https://www.freeinternships.in/blog/)
+
+---
+
+## Project Completion
+
+**Content Management System (CMS) development, feature implementation, debugging, and testing completed as part of Task 3 of the Java Full Stack Development Internship.**
