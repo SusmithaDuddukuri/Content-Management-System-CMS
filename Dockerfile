@@ -16,6 +16,9 @@ WORKDIR /app
 
 COPY --from=build /app/target/*.jar app.jar
 
+# Include sample media files
+COPY uploads/sample ./uploads/sample
+
 ENV PORT=8080
 
 EXPOSE 8080
